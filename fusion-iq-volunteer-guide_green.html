@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Space Volunteer Training Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f4f1f8;
+    --surface: #ffffff;
+    --surface2: #f9f7fc;
+    --teal: #1a8c8c;
+    --teal-light: #e6f4f4;
+    --teal-dark: #126868;
+    --lavender: #8b7fb0;
+    --lavender-light: #ede9f5;
+    --ink: #1e1a2e;
+    --ink2: #4a4560;
+    --ink3: #7a7490;
+    --warn: #c0392b;
+    --warn-light: #fdecea;
+    --warn-bg: #fff5f5;
+    --gold: #c07d2a;
+    --gold-light: #fdf3e3;
+    --green: #2a7a4b;
+    --green-light: #e8f5ee;
+    --border: #e2dcf0;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 32px 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  header p.subtitle {
+    font-size: 15px;
+    color: #b0a8cc;
+    max-width: 540px;
+    font-weight: 300;
+  }
+  .header-bg {
+    position: absolute;
+    right: -60px;
+    top: -40px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,140,140,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--teal);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(26,140,140,0.25);
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav ul::-webkit-scrollbar { display: none; }
+  nav ul li a {
+    display: block;
+    padding: 14px 18px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+    border-bottom: 3px solid transparent;
+  }
+  nav ul li a:hover {
+    color: white;
+    background: rgba(255,255,255,0.1);
+    border-bottom-color: rgba(255,255,255,0.5);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* SECTION */
+  section {
+    margin-bottom: 56px;
+    scroll-margin-top: 70px;
+  }
+
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(22px, 3.5vw, 30px);
+    color: var(--ink);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    margin-top: 24px;
+    letter-spacing: 0.01em;
+  }
+
+  p { font-size: 15px; color: var(--ink2); margin-bottom: 12px; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .card.teal { border-left: 4px solid var(--teal); background: var(--teal-light); }
+  .card.warn { border-left: 4px solid var(--warn); background: var(--warn-light); }
+  .card.gold { border-left: 4px solid var(--gold); background: var(--gold-light); }
+  .card.green { border-left: 4px solid var(--green); background: var(--green-light); }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    transition: box-shadow 0.2s;
+  }
+  .step:hover { box-shadow: 0 4px 16px rgba(26,140,140,0.1); }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body strong { display: block; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .step-body span { font-size: 14px; color: var(--ink2); }
+
+  /* SAFETY GRID */
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .safety-item {
+    background: var(--warn-bg);
+    border: 1px solid #f5c6c2;
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .safety-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .safety-item strong { display: block; font-size: 13px; font-weight: 700; color: var(--warn); margin-bottom: 4px; }
+  .safety-item p { font-size: 13px; color: #7a3330; margin: 0; }
+
+  /* LINKS */
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 100px;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .link-btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+  .link-btn.outline {
+    background: transparent;
+    color: var(--teal);
+    border: 2px solid var(--teal);
+  }
+  .link-btn.outline:hover { background: var(--teal-light); }
+
+  /* TEMPERATURE TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-top: 8px;
+  }
+  th {
+    background: var(--teal);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  td {
+    padding: 11px 16px;
+    color: var(--ink2);
+    border-bottom: 1px solid var(--border);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--surface2); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* QUIZ */
+  #quiz { scroll-margin-top: 70px; }
+  .quiz-header {
+    background: linear-gradient(135deg, var(--lavender) 0%, var(--teal) 100%);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    color: white;
+    margin-bottom: 28px;
+  }
+  .quiz-header h2 { color: white; font-family: 'DM Serif Display', serif; }
+  .quiz-header p { color: rgba(255,255,255,0.85); margin: 6px 0 0; font-size: 14px; }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    transition: border-color 0.2s;
+  }
+  .question-card.correct { border-color: var(--green); background: var(--green-light); }
+  .question-card.incorrect { border-color: var(--warn); background: var(--warn-light); }
+
+  .q-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.45;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 14px;
+    color: var(--ink2);
+    background: var(--bg);
+  }
+  .option:hover { border-color: var(--teal); background: var(--teal-light); color: var(--ink); }
+  .option input { margin-top: 2px; accent-color: var(--teal); flex-shrink: 0; }
+  .option.selected { border-color: var(--teal); background: var(--teal-light); color: var(--ink); }
+  .option.right-ans { border-color: var(--green); background: var(--green-light); }
+  .option.wrong-ans { border-color: var(--warn); background: var(--warn-light); }
+
+  .feedback {
+    display: none;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { color: var(--green); background: var(--green-light); }
+  .feedback.incorrect-fb { color: var(--warn); background: var(--warn-light); }
+
+  .quiz-submit {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+  .quiz-submit:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  .quiz-result {
+    display: none;
+    background: var(--surface);
+    border: 2px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    text-align: center;
+    margin-top: 24px;
+  }
+  .quiz-result.show { display: block; }
+  .result-score {
+    font-family: 'DM Serif Display', serif;
+    font-size: 54px;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .result-label { font-size: 16px; color: var(--ink2); margin-bottom: 14px; }
+  .result-msg { font-size: 14px; color: var(--ink3); }
+  .quiz-reset {
+    margin-top: 16px;
+    background: transparent;
+    border: 2px solid var(--teal);
+    color: var(--teal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .quiz-reset:hover { background: var(--teal-light); }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .badge-teal { background: var(--teal-light); color: var(--teal-dark); }
+  .badge-warn { background: var(--warn-light); color: var(--warn); }
+
+  /* PARTS DIAGRAM */
+  .parts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .part-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink2);
+  }
+  .part-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    color: var(--ink3);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  footer a { color: var(--teal); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .header-inner { padding: 36px 20px 28px; }
+    main { padding: 28px 16px 60px; }
+    .card { padding: 18px 20px; }
+    .quiz-header { padding: 20px 20px; }
+    .question-card { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-bg"></div>
+  <div class="header-inner">
+    <div class="eyebrow">Our Space / Volunteer Training Guide</div>
+    <h1>Hotronix® Fusion IQ®<br>Heat Press</h1>
+    <p class="subtitle">An Our Space quick start guide, safety overview, and knowledge check for volunteers operating the Fusion IQ heat press.</p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#machine-parts">Machine Parts</a></li>
+    <li><a href="#quickstart">Quick Start</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="section-label">Section 01</div>
+    <h2>What Is the Fusion IQ®?</h2>
+    <div class="card teal">
+      <p>The <strong>Hotronix® Fusion IQ®</strong> is a professional-grade swing-away heat press designed for applying heat transfers to garments and substrates. It features a high-resolution touch screen, stored application presets, and self-diagnostic capabilities.</p>
+      <p style="margin-bottom:0;">As an Our Space volunteer, you will use this machine to apply pre-made transfers onto shirts, tote bags, or other approved substrates. Always follow this guide and ask a supervisor if you are unsure about any step.</p>
+    </div>
+    <div class="card gold">
+      <strong style="display:block;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:6px;">Before You Begin</strong>
+      <p style="margin:0;font-size:14px;">Make sure you have received an in-person orientation from a supervisor before operating the machine for the first time. This guide supplements that training; it does not replace it.</p>
+    </div>
+  </section>
+
+  <!-- MACHINE PARTS -->
+  <section id="machine-parts">
+    <div class="section-label">Section 02</div>
+    <h2>Know Your Machine</h2>
+    <p>Familiarize yourself with these labeled components before operating the press.</p>
+    <div class="parts-list">
+      <div class="part-item"><div class="part-dot"></div>Touch Screen Controller</div>
+      <div class="part-item"><div class="part-dot"></div>Heat Platen (upper)</div>
+      <div class="part-item"><div class="part-dot"></div>Lower Platen</div>
+      <div class="part-item"><div class="part-dot"></div>Swing Handle</div>
+      <div class="part-item"><div class="part-dot"></div>Lift Handle</div>
+      <div class="part-item"><div class="part-dot"></div>Pull Handle</div>
+      <div class="part-item"><div class="part-dot"></div>Swing Lock</div>
+      <div class="part-item"><div class="part-dot"></div>Over-the-Center Pressure Adjustment Knob</div>
+      <div class="part-item"><div class="part-dot"></div>Power ON/OFF Switch</div>
+      <div class="part-item"><div class="part-dot"></div>Circuit Breaker</div>
+      <div class="part-item"><div class="part-dot"></div>IEC Power Inlet</div>
+      <div class="part-item"><div class="part-dot"></div>Base</div>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--ink3);">Refer to the official Operators Manual for a full labeled diagram (see Resources section below).</p>
+  </section>
+
+  <!-- QUICK START -->
+  <section id="quickstart">
+    <div class="section-label">Section 03</div>
+    <h2>Quick Start Guide</h2>
+    <p>Follow these steps in order every time you operate the Fusion IQ.</p>
+
+    <h3>Step 1: Setup and Power On</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Check your workspace</strong>
+          <span>Confirm the press is on a sturdy, stable surface at least 36"L x 24"W. The area must be clean and free of obstructions.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Connect power</strong>
+          <span>Insert the power cord into the IEC inlet at the back of the press. Plug into a properly grounded outlet. Do not share the outlet with other high-voltage equipment.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Flip the power switch ON</strong>
+          <span>The touch screen will display the Hotronix logo and software version for several seconds, then load the Home Screen.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Allow the press to preheat</strong>
+          <span>Wait until the display shows the platen has reached the target temperature before beginning any application. Never rush this step.</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>Step 2: Load Your Settings</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Select or confirm a preset</strong>
+          <span>Touch the Settings icon on the Home Screen to review or select a stored preset for your transfer type. Do not change settings without supervisor approval.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <strong>Verify temperature and time</strong>
+          <span>Your target temperature and time display on the print screen. Common settings are listed in the table below. When in doubt, check the transfer packaging or ask a supervisor.</span>
+        </div>
+      </div>
+    </div>
+
+    <table>
+      <tr>
+        <th>Transfer Type</th>
+        <th>Temp</th>
+        <th>Time</th>
+        <th>Pressure</th>
+      </tr>
+      <tr>
+        <td>CAD-CUT / HTV Vinyl</td>
+        <td>305°F (152°C)</td>
+        <td>10-15 sec</td>
+        <td>Medium</td>
+      </tr>
+      <tr>
+        <td>Plastisol Transfer</td>
+        <td>325°F (163°C)</td>
+        <td>8-10 sec</td>
+        <td>Medium-Heavy</td>
+      </tr>
+      <tr>
+        <td>Sublimation</td>
+        <td>400°F (204°C)</td>
+        <td>45-60 sec</td>
+        <td>Medium</td>
+      </tr>
+      <tr>
+        <td>Rhinestones</td>
+        <td>300°F (149°C)</td>
+        <td>15-20 sec</td>
+        <td>Medium</td>
+      </tr>
+    </table>
+    <p style="font-size:12px;color:var(--ink3);margin-top:8px;">Always defer to transfer manufacturer specs and supervisor instructions over these defaults.</p>
+
+    <h3>Step 3: Prepare the Garment</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <strong>Pre-press the garment</strong>
+          <span>Place the garment on the lower platen and press for 3-5 seconds to remove moisture and wrinkles. Open the press and let it cool slightly.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-body">
+          <strong>Position your transfer</strong>
+          <span>Center the transfer on the garment with the design facing down. Use a heat-resistant ruler or alignment tool if available. Smooth out any bubbles.</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>Step 4: Apply the Transfer</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">9</div>
+        <div class="step-body">
+          <strong>Release the Swing Lock and swing the platen</strong>
+          <span>Always release the Swing Lock first, then swing the upper platen directly over the lower platen so it is centered over the garment.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">10</div>
+        <div class="step-body">
+          <strong>Close the press and start the timer</strong>
+          <span>Pull the handle down firmly and evenly. The touch screen timer will count down automatically. Keep your hands clear of the platen.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">11</div>
+        <div class="step-body">
+          <strong>Open when the timer beeps</strong>
+          <span>When the alarm sounds, lift the handle and swing the upper platen away. Do not reach under the platen while it is closing or opening.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">12</div>
+        <div class="step-body">
+          <strong>Peel the transfer carrier</strong>
+          <span>Follow transfer-specific instructions: peel hot, warm, or cold as directed. If peeling hot, use caution; the garment and carrier will be extremely hot.</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>Step 5: Shut Down Properly</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">13</div>
+        <div class="step-body">
+          <strong>Place in Standby Mode first</strong>
+          <span>Touch the Power icon on the Home Screen to enter Standby Mode. The heater turns off, but the screen stays on with an orange warning background if the platen is still hot (above 100°F/38°C).</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">14</div>
+        <div class="step-body">
+          <strong>Flip the physical power switch OFF</strong>
+          <span>Only flip the switch after the press has cooled or when directed by a supervisor. Never leave the machine unattended while powered on and hot.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">15</div>
+        <div class="step-body">
+          <strong>Allow to cool completely before storing or moving</strong>
+          <span>Once the platen cools below 100°F, a screen saver will display. Do not cover or move the press until it is fully cooled.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS NOTE -->
+  <section id="settings">
+    <div class="section-label">Section 04</div>
+    <h2>Settings You Should Know</h2>
+    <div class="card">
+      <h3 style="margin-top:0;">Pressure Adjustment</h3>
+      <p>The Over-the-Center Pressure Adjustment Knob is at the top of the press. Turn clockwise to increase pressure, counter-clockwise to decrease. When properly set, the handle should require moderate effort to close. Ask a supervisor before adjusting.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Standby Mode</h3>
+      <p>Touch the Power icon on the Home Screen to toggle Standby Mode. In Standby, the heater shuts off but the screen stays on. The screen shows an orange background if the platen is still hot. This is not the same as powering the machine fully off.</p>
+    </div>
+    <div class="card gold">
+      <h3 style="margin-top:0;color:var(--gold);">Sleep / Energy-Saving Mode</h3>
+      <p style="margin:0;">After approximately four hours of inactivity, the machine enters energy-saving sleep mode. To restore it, press the Start button on the touch screen and wait for the press to return to target temperature before applying any transfers.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SAFETY -->
+  <section id="safety">
+    <div class="section-label">Section 05</div>
+    <h2>Safety Rules <span class="badge badge-warn">Required Reading</span></h2>
+    <p>Read and understand all safety rules before you touch the machine. Violations can result in serious burns, electrical shock, or equipment damage.</p>
+
+    <div class="card warn" style="margin-bottom:20px;">
+      <strong style="display:block;color:var(--warn);font-size:14px;margin-bottom:6px;">The heat platen reaches temperatures over 400°F. Treat it as you would an active stovetop at all times.</strong>
+      <p style="margin:0;font-size:14px;">Even after shutdown, the platen stays hot for a long time. The display will warn you with an orange background until the temperature drops below 100°F (38°C).</p>
+    </div>
+
+    <div class="safety-grid">
+      <div class="safety-item">
+        <div class="safety-icon">🔌</div>
+        <div>
+          <strong>Electrical Safety</strong>
+          <p>Never immerse any part of the press in water. Do not operate with a damaged cord. Do not disassemble or attempt repairs. Route the cord away from hot surfaces at all times.</p>
+        </div>
+      </div>
+      <div class="safety-item">
+        <div class="safety-icon">🤚</div>
+        <div>
+          <strong>Keep Hands Clear</strong>
+          <p>Never place fingers or any body part under the upper platen while it is in motion or closed. Always wait for the press to fully open before reaching in.</p>
+        </div>
+      </div>
+      <div class="safety-item">
+        <div class="safety-icon">🧴</div>
+        <div>
+          <strong>No Water Near the Machine</strong>
+          <p>Do not use the press near water or other liquids. Do not press wet garments; always pre-press to remove moisture first.</p>
+        </div>
+      </div>
+      <div class="safety-item">
+        <div class="safety-icon">⚡</div>
+        <div>
+          <strong>Dedicated Circuit</strong>
+          <p>To avoid circuit overload, do not operate other high-voltage equipment on the same outlet as the heat press.</p>
+        </div>
+      </div>
+      <div class="safety-item">
+        <div class="safety-icon">👁️</div>
+        <div>
+          <strong>Never Leave Unattended</strong>
+          <p>Do not leave the press powered on and unattended. If you must step away, place the press in Standby Mode and inform a supervisor.</p>
+        </div>
+      </div>
+      <div class="safety-item">
+        <div class="safety-icon">🧹</div>
+        <div>
+          <strong>Clean Workspace</strong>
+          <p>Keep the work area clear of clutter, flammable materials, and fabric scraps. Do not place anything on or near the heat platen.</p>
+        </div>
+      </div>
+      <div class="safety-item">
+        <div class="safety-icon">🛠️</div>
+        <div>
+          <strong>Report Damage Immediately</strong>
+          <p>If the machine is dropped, the cord is damaged, or anything seems wrong, do not operate it. Power off, unplug, and notify a supervisor immediately.</p>
+        </div>
+      </div>
+      <div class="safety-item">
+        <div class="safety-icon">👶</div>
+        <div>
+          <strong>Keep Children Away</strong>
+          <p>This machine is not suitable for use by children. Close supervision is required if children are present anywhere near the operating area.</p>
+        </div>
+      </div>
+      <div class="safety-item">
+        <div class="safety-icon">👕</div>
+        <div>
+          <strong>Intended Use Only</strong>
+          <p>Use the press only for heat transfer application on approved substrates. Never press metal objects, thick cardboard, or any item not cleared by a supervisor.</p>
+        </div>
+      </div>
+      <div class="safety-item">
+        <div class="safety-icon">🧊</div>
+        <div>
+          <strong>Cool Before Moving</strong>
+          <p>Always allow the press to cool completely before storing, covering, or relocating it. Hot metal parts can cause severe burns on contact.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card green" style="margin-top:20px;">
+      <strong style="display:block;font-size:13px;font-weight:700;color:var(--green);margin-bottom:6px;">If Something Goes Wrong</strong>
+      <p style="margin:0;font-size:14px;">If you hear unusual sounds, smell burning, or see smoke: (1) do not panic, (2) flip the power switch OFF, (3) unplug the machine from the wall, (4) step away and alert a supervisor immediately. Do not attempt to fix or diagnose the machine yourself.</p>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources">
+    <div class="section-label">Section 06</div>
+    <h2>Official Resources</h2>
+    <p>These links go to official Stahl's and ManualsLib documentation. Bookmark them for reference.</p>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Operators Manuals (PDF)</h3>
+      <p style="font-size:14px;">Download and read the full manual for your specific press model. These PDFs include detailed diagrams, calibration instructions, troubleshooting, and safety specifications.</p>
+      <div class="link-row">
+        <a class="link-btn" href="https://assets.stahls.com/stahls/content/pdf/HeatPressManuals/Hotronix-Fusion-IQ-Operators-Manual.pdf" target="_blank" rel="noopener">
+          📄 Fusion IQ® Operators Manual
+        </a>
+        <a class="link-btn" href="https://assets.stahls.com/stahls/content/pdf/heatpressmanuals/Hotronix-Air-Fusion-IQ-Operators-Manual.pdf" target="_blank" rel="noopener">
+          📄 Air Fusion IQ® Operators Manual
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">ManualsLib (Online Viewer)</h3>
+      <p style="font-size:14px;">Browse the manual online with page-by-page navigation and searchable text.</p>
+      <div class="link-row">
+        <a class="link-btn outline" href="https://www.manualslib.com/manual/1443762/Hotronix-Fusion-Iq.html" target="_blank" rel="noopener">
+          🔗 Fusion IQ® on ManualsLib
+        </a>
+        <a class="link-btn outline" href="https://www.manualslib.com/manual/1486031/Hotronix-Air-Fusion-Iq.html" target="_blank" rel="noopener">
+          🔗 Air Fusion IQ® on ManualsLib
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Stahl's Product Page</h3>
+      <p style="font-size:14px;">Official Stahl's Hotronix product listing with specs, accessories, and IQ Portal registration information.</p>
+      <div class="link-row">
+        <a class="link-btn outline" href="https://www.stahls.com/fusion-heat-press" target="_blank" rel="noopener">
+          🔗 Stahl's Fusion IQ® Product Page
+        </a>
+      </div>
+    </div>
+
+    <div class="card teal">
+      <strong style="display:block;font-size:13px;font-weight:700;color:var(--teal-dark);margin-bottom:6px;">Hotronix Service Hotline</strong>
+      <p style="margin:0;font-size:15px;font-weight:600;">📞 800.727.8520</p>
+      <p style="margin:4px 0 0;font-size:13px;">Contact for technical issues, calibration support, and repair needs. Do not attempt self-repair.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="quiz-header">
+      <div class="section-label" style="color:rgba(255,255,255,0.7);">Section 07</div>
+      <h2>Volunteer Knowledge Check</h2>
+      <p>7 questions based on the Quick Start Guide and Safety Rules. Score 6/7 or higher to pass.</p>
+    </div>
+
+    <div id="quiz-form">
+      <!-- Q1 -->
+      <div class="question-card" id="qc-1">
+        <div class="q-label">Question 1 of 7</div>
+        <div class="q-text">What is the correct order when using the Swing feature to close the press?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="a"> Swing the platen first, then release the Swing Lock</label>
+          <label class="option"><input type="radio" name="q1" value="b"> Release the Swing Lock first, then swing the platen into position</label>
+          <label class="option"><input type="radio" name="q1" value="c"> Lock the handle down first, then release the Swing Lock</label>
+          <label class="option"><input type="radio" name="q1" value="d"> It does not matter which step comes first</label>
+        </div>
+        <div class="feedback" id="fb-1"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-card" id="qc-2">
+        <div class="q-label">Question 2 of 7</div>
+        <div class="q-text">What does an orange background on the touch screen indicate during Standby Mode?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="a"> The machine is fully powered off and safe to touch</label>
+          <label class="option"><input type="radio" name="q2" value="b"> The machine is in sleep mode and needs to be restarted</label>
+          <label class="option"><input type="radio" name="q2" value="c"> The platen is still hot (above 100°F / 38°C)</label>
+          <label class="option"><input type="radio" name="q2" value="d"> There is an error that requires a supervisor</label>
+        </div>
+        <div class="feedback" id="fb-2"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-card" id="qc-3">
+        <div class="q-label">Question 3 of 7</div>
+        <div class="q-text">Why should you pre-press a garment before applying a transfer?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="a"> To test whether the machine is at the correct temperature</label>
+          <label class="option"><input type="radio" name="q3" value="b"> To remove moisture and wrinkles from the garment</label>
+          <label class="option"><input type="radio" name="q3" value="c"> To activate the adhesive on the transfer</label>
+          <label class="option"><input type="radio" name="q3" value="d"> Pre-pressing is optional and not required</label>
+        </div>
+        <div class="feedback" id="fb-3"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-card" id="qc-4">
+        <div class="q-label">Question 4 of 7</div>
+        <div class="q-text">If the machine makes unusual sounds or you smell burning, what should you do first?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="a"> Open the press and check the transfer</label>
+          <label class="option"><input type="radio" name="q4" value="b"> Turn up the temperature to see if that fixes it</label>
+          <label class="option"><input type="radio" name="q4" value="c"> Flip the power switch OFF and unplug from the wall</label>
+          <label class="option"><input type="radio" name="q4" value="d"> Wait and see if the smell goes away on its own</label>
+        </div>
+        <div class="feedback" id="fb-4"></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-card" id="qc-5">
+        <div class="q-label">Question 5 of 7</div>
+        <div class="q-text">Which of the following is a safety rule for the Fusion IQ heat press?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q5" value="a"> You may share the outlet with other high-voltage equipment if needed</label>
+          <label class="option"><input type="radio" name="q5" value="b"> Never leave the machine powered on and unattended</label>
+          <label class="option"><input type="radio" name="q5" value="c"> You can disassemble the press to clean it if needed</label>
+          <label class="option"><input type="radio" name="q5" value="d"> It is safe to press items onto the platen while it is closing</label>
+        </div>
+        <div class="feedback" id="fb-5"></div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-card" id="qc-6">
+        <div class="q-label">Question 6 of 7</div>
+        <div class="q-text">What happens after the Fusion IQ sits idle for approximately four hours?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q6" value="a"> It shuts off completely and must be rebooted</label>
+          <label class="option"><input type="radio" name="q6" value="b"> It enters an energy-saving sleep mode; press Start on the screen to restore it</label>
+          <label class="option"><input type="radio" name="q6" value="c"> It increases the temperature automatically</label>
+          <label class="option"><input type="radio" name="q6" value="d"> Nothing; it continues operating at full heat indefinitely</label>
+        </div>
+        <div class="feedback" id="fb-6"></div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question-card" id="qc-7">
+        <div class="q-label">Question 7 of 7</div>
+        <div class="q-text">Before applying any transfer, what must you confirm on the touch screen?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q7" value="a"> The machine is in Standby Mode</label>
+          <label class="option"><input type="radio" name="q7" value="b"> The platen has reached the target temperature and the correct time is set</label>
+          <label class="option"><input type="radio" name="q7" value="c"> The power cord is disconnected</label>
+          <label class="option"><input type="radio" name="q7" value="d"> The press is in sleep mode</label>
+        </div>
+        <div class="feedback" id="fb-7"></div>
+      </div>
+
+      <button class="quiz-submit" onclick="submitQuiz()">Submit Answers</button>
+    </div>
+
+    <div class="quiz-result" id="quiz-result">
+      <div class="result-score" id="result-score"></div>
+      <div class="result-label" id="result-label"></div>
+      <div class="result-msg" id="result-msg"></div>
+      <button class="quiz-reset" onclick="resetQuiz()">Retake Quiz</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Our Space Volunteer Training Guide &bull; Hotronix® Fusion IQ® Heat Press &bull; For internal use only &bull; Always defer to the <a href="https://assets.stahls.com/stahls/content/pdf/HeatPressManuals/Hotronix-Fusion-IQ-Operators-Manual.pdf" target="_blank">official Operators Manual</a> and a qualified supervisor.</p>
+</footer>
+
+<script>
+  const answers = { q1: 'b', q2: 'c', q3: 'b', q4: 'c', q5: 'b', q6: 'b', q7: 'b' };
+  const explanations = {
+    q1: 'Always release the Swing Lock first, then swing the upper platen into position over the garment.',
+    q2: 'An orange background in Standby Mode means the platen is still hot (above 100°F / 38°C). Do not touch it.',
+    q3: 'Pre-pressing removes moisture and wrinkles from the garment, ensuring better adhesion and a smoother transfer.',
+    q4: 'Flip the power switch OFF and unplug from the wall immediately, then step back and alert a supervisor.',
+    q5: 'You must never leave the machine powered on and unattended. Always place it in Standby Mode if stepping away.',
+    q6: 'After ~4 hours of inactivity, the machine enters sleep mode. Press Start on the touch screen to restore it, then wait for it to return to target temperature.',
+    q7: 'Always confirm the platen has reached the correct target temperature and the timer is set to the right duration before beginning any application.'
+  };
+
+  function submitQuiz() {
+    let score = 0;
+    let allAnswered = true;
+
+    for (let i = 1; i <= 7; i++) {
+      const sel = document.querySelector(`input[name="q${i}"]:checked`);
+      if (!sel) { allAnswered = false; continue; }
+      const card = document.getElementById(`qc-${i}`);
+      const fb = document.getElementById(`fb-${i}`);
+      const opts = card.querySelectorAll('.option');
+
+      opts.forEach(opt => {
+        const val = opt.querySelector('input').value;
+        if (val === answers[`q${i}`]) opt.classList.add('right-ans');
+        if (val === sel.value && val !== answers[`q${i}`]) opt.classList.add('wrong-ans');
+        opt.style.pointerEvents = 'none';
+      });
+
+      if (sel.value === answers[`q${i}`]) {
+        score++;
+        card.classList.add('correct');
+        fb.textContent = '✓ Correct! ' + explanations[`q${i}`];
+        fb.className = 'feedback show correct-fb';
+      } else {
+        card.classList.add('incorrect');
+        fb.textContent = '✗ Not quite. ' + explanations[`q${i}`];
+        fb.className = 'feedback show incorrect-fb';
+      }
+    }
+
+    if (!allAnswered) {
+      alert('Please answer all 7 questions before submitting.');
+      return;
+    }
+
+    document.querySelector('.quiz-submit').style.display = 'none';
+    const result = document.getElementById('quiz-result');
+    const scoreEl = document.getElementById('result-score');
+    const labelEl = document.getElementById('result-label');
+    const msgEl = document.getElementById('result-msg');
+
+    scoreEl.textContent = `${score}/7`;
+    const pct = Math.round((score / 7) * 100);
+    labelEl.textContent = `${pct}% — ${score >= 6 ? 'Passed' : 'Not yet passed'}`;
+
+    if (score === 7) {
+      msgEl.textContent = 'Perfect score! You are ready to operate the Fusion IQ with confidence. Thank you for taking this seriously.';
+    } else if (score >= 6) {
+      msgEl.textContent = 'Great work! You have passed the knowledge check. Review any missed questions and ask a supervisor about anything unclear.';
+    } else {
+      msgEl.textContent = 'Please review the Quick Start Guide and Safety sections again, then retake the quiz. You need at least 6/7 to be cleared for operation.';
+    }
+
+    result.classList.add('show');
+    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetQuiz() {
+    for (let i = 1; i <= 7; i++) {
+      const card = document.getElementById(`qc-${i}`);
+      card.classList.remove('correct', 'incorrect');
+      const opts = card.querySelectorAll('.option');
+      opts.forEach(opt => {
+        opt.classList.remove('right-ans', 'wrong-ans', 'selected');
+        opt.style.pointerEvents = '';
+        opt.querySelector('input').checked = false;
+      });
+      const fb = document.getElementById(`fb-${i}`);
+      fb.className = 'feedback';
+      fb.textContent = '';
+    }
+    document.querySelector('.quiz-submit').style.display = 'block';
+    document.getElementById('quiz-result').classList.remove('show');
+    document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Highlight selected options visually
+  document.querySelectorAll('.option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      const name = this.querySelector('input').name;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(inp => {
+        inp.closest('.option').classList.remove('selected');
+      });
+      this.classList.add('selected');
+    });
+  });
+</script>
+
+</body>
+</html>
